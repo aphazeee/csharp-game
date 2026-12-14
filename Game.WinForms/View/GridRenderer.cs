@@ -448,7 +448,7 @@ public sealed class GridRenderer : IDisposable
             "WASD / стрелки / клик — движение\n" +
             "E / Space — взять или применить предмет\n" +
             "Shift + WASD — повернуться на месте\n" +
-            "Ctrl + R — повторить уровень    1–5 — выбрать уровень\n" +
+            "Ctrl + R — повторить уровень\n" +
             "P / Esc — пауза    M — звук";
         g.DrawString(controls, Theme.UiRegular, txtBrush, new RectangleF(x + 24f, y + 84f, w - 48f, 125f));
 

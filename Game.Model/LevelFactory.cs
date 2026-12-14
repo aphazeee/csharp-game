@@ -5,7 +5,7 @@ namespace Game.Model;
 /// </summary>
 public sealed class LevelDefinition
 {
-    /// <summary>Номер уровня (1..5).</summary>
+    /// <summary>Номер уровня.</summary>
     public int LevelNumber { get; }
 
     /// <summary>Название уровня.</summary>
@@ -82,6 +82,10 @@ public static class LevelFactory
         };
     }
 
+    /// <summary>
+    /// Метод для создания базовой карты с границами стен (10x8).
+    /// </summary>
+    /// <returns>Объект класса GridMap - карта уровня</returns>
     private static GridMap CreateBorderedMap()
     {
         var map = new GridMap(10, 8);
@@ -194,7 +198,7 @@ public static class LevelFactory
     private static LevelDefinition CreateLevel4()
     {
         var map = CreateBorderedMap();
-        // Узкие коридоры серверной.
+        // коридоры серверной.
         map.Cells[3, 2].Type = CellType.Wall;
         map.Cells[3, 3].Type = CellType.Wall;
         map.Cells[3, 5].Type = CellType.Wall;
@@ -222,7 +226,7 @@ public static class LevelFactory
     private static LevelDefinition CreateLevel5()
     {
         var map = CreateBorderedMap();
-        // Многозонная перегородка с двумя запертыми шлюзами.
+        //  перегородка с двумя запертыми шлюзами.
         for (int y = 1; y <= 6; y++)
             map.Cells[4, y].Type = CellType.Wall;
         AddGate(map, 4, 2, "GATE-1", isLocked: true);
